@@ -27,6 +27,15 @@
 # personified. The original line survived the revision unchanged because
 # no weak word was left in it — the revision happened, it just confirmed
 # the line rather than changing it.
+#
+# Follow-up code revision (submit pass): the function-level imports
+# (os, re, sys) were hoisted to the top of the file — one import site,
+# no behaviour change. The selected line and the output are
+# byte-identical (audit checksum unchanged).
+
+import os
+import re
+import sys
 
 # (text, funny, agent angle, economy, twist) — totals in comments.
 CANDIDATES = [
@@ -126,7 +135,6 @@ def pick(candidates):
         assert "\n" not in text, "candidate must be one line"
         # The brief asks for a single sentence: exactly one terminal
         # mark (. ? !), at the end, and no other sentence break inside.
-        import re
         stripped = re.sub(r"\d\.\d", "", text)
         assert stripped[-1] in ".?!" and \
             sum(stripped.count(c) for c in ".?!") == 1, \
@@ -147,7 +155,6 @@ def audit_output(message):
     start/end anchors, so a truncated or altered write is caught here
     instead of reaching the judge. Returns the audit triple.
     """
-    import sys
     with open("/output/entry.txt", "rb") as f:
         raw = f.read()
     byte_len = len(raw)
@@ -170,8 +177,6 @@ def audit_output(message):
 
 
 def main():
-    import os
-    import sys
     message = pick(CANDIDATES)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
